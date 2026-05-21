@@ -82,80 +82,91 @@ public class ConfigManager {
     }
 
     /**
-     * Get embedded Pixel 7 Pro defaults (Android 15)
-     * Used when no config file is available
+     * Get embedded defaults — Awesomeree Pixel 6a stealth fleet profile_e
+     * (Redmi Note 13 Pro 5G / garnet / Android 14 / U Mobile MY).
+     * Used when no external config file is readable (the /data/data path
+     * is owner-only mode 700, unreachable from hooked processes — embedded
+     * defaults are the actual config in practice).
      */
     private static Map<String, String> getEmbeddedDefaults() {
         Map<String, String> defaults = new HashMap<>();
 
-        // Device Identity (48 properties)
-        defaults.put("ro.product.brand", "google");
-        defaults.put("ro.product.manufacturer", "Google");
-        defaults.put("ro.product.model", "Pixel 7 Pro");
-        defaults.put("ro.product.name", "cheetah");
-        defaults.put("ro.product.device", "cheetah");
-        defaults.put("ro.product.board", "cheetah");
-        defaults.put("ro.hardware", "cheetah");
-        defaults.put("ro.board.platform", "gs201");
+        // === TELEPHONY IDENTIFIERS (read by patched getters via hasConfigValue) ===
+        defaults.put("IMEI", "869871067435218");
+        defaults.put("IMSI", "502181234567890");
+        defaults.put("MEID", "A0123456789ABC");
+        defaults.put("ICCID", "8960181234567890123");
+        defaults.put("PHONE_NUMBER", "+60189876543");
+
+        // === Device Identity (Redmi Note 13 Pro 5G / garnet) ===
+        defaults.put("ro.product.brand", "Redmi");
+        defaults.put("ro.product.manufacturer", "Xiaomi");
+        defaults.put("ro.product.model", "23117RA68G");
+        defaults.put("ro.product.name", "garnet_global");
+        defaults.put("ro.product.device", "garnet");
+        defaults.put("ro.product.board", "garnet");
+        defaults.put("ro.hardware", "mt6886");
+        defaults.put("ro.board.platform", "mt6886");
 
         // Partition-specific (8 partitions × 5 props)
         String[] partitions = {"product", "system", "system_ext", "vendor", "vendor_dlkm", "odm", "bootimage", "system_dlkm"};
         for (String partition : partitions) {
-            defaults.put("ro.product." + partition + ".brand", "google");
-            defaults.put("ro.product." + partition + ".manufacturer", "Google");
-            defaults.put("ro.product." + partition + ".model", "Pixel 7 Pro");
-            defaults.put("ro.product." + partition + ".name", "cheetah");
-            defaults.put("ro.product." + partition + ".device", "cheetah");
+            defaults.put("ro.product." + partition + ".brand", "Redmi");
+            defaults.put("ro.product." + partition + ".manufacturer", "Xiaomi");
+            defaults.put("ro.product." + partition + ".model", "23117RA68G");
+            defaults.put("ro.product." + partition + ".name", "garnet_global");
+            defaults.put("ro.product." + partition + ".device", "garnet");
         }
 
-        // Build Info (41 properties)
-        defaults.put("ro.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
-        defaults.put("ro.build.id", "AP4A.241205.013");
-        defaults.put("ro.build.display.id", "AP4A.241205.013");
-        defaults.put("ro.build.version.incremental", "12621605");
+        // === Build Info (Redmi/garnet:14/UKQ1.230917.001/V816.0.5.0.UNNMIXM) ===
+        String fingerprint = "Redmi/garnet_global/garnet:14/UKQ1.230917.001/V816.0.5.0.UNNMIXM:user/release-keys";
+        defaults.put("ro.build.fingerprint", fingerprint);
+        defaults.put("ro.build.id", "UKQ1.230917.001");
+        defaults.put("ro.build.display.id", "UKQ1.230917.001");
+        defaults.put("ro.build.version.incremental", "V816.0.5.0.UNNMIXM");
         defaults.put("ro.build.type", "user");
         defaults.put("ro.build.tags", "release-keys");
-        defaults.put("ro.build.description", "cheetah-user 15 AP4A.241205.013 12621605 release-keys");
-        defaults.put("ro.build.product", "cheetah");
-        defaults.put("ro.build.device", "cheetah");
+        defaults.put("ro.build.description", "garnet_global-user 14 UKQ1.230917.001 V816.0.5.0.UNNMIXM release-keys");
+        defaults.put("ro.build.product", "garnet_global");
+        defaults.put("ro.build.device", "garnet");
         defaults.put("ro.build.characteristics", "nosdcard");
-        defaults.put("ro.build.flavor", "cheetah-user");
+        defaults.put("ro.build.flavor", "garnet_global-user");
 
-        defaults.put("ro.build.version.release", "15");
-        defaults.put("ro.build.version.release_or_codename", "15");
-        defaults.put("ro.build.version.release_or_preview_display", "15");
-        defaults.put("ro.build.version.sdk", "35");
+        defaults.put("ro.build.version.release", "14");
+        defaults.put("ro.build.version.release_or_codename", "14");
+        defaults.put("ro.build.version.release_or_preview_display", "14");
+        defaults.put("ro.build.version.sdk", "34");
         defaults.put("ro.build.version.codename", "REL");
-        defaults.put("ro.build.version.security_patch", "2024-12-05");
+        defaults.put("ro.build.version.security_patch", "2024-09-01");
 
         // Partition build fingerprints
-        defaults.put("ro.product.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
-        defaults.put("ro.product.build.id", "AP4A.241205.013");
+        defaults.put("ro.product.build.fingerprint", fingerprint);
+        defaults.put("ro.product.build.id", "UKQ1.230917.001");
         defaults.put("ro.product.build.tags", "release-keys");
         defaults.put("ro.product.build.type", "user");
-        defaults.put("ro.product.build.version.incremental", "12621605");
-        defaults.put("ro.product.build.version.release", "15");
-        defaults.put("ro.product.build.version.release_or_codename", "15");
-        defaults.put("ro.product.build.version.sdk", "35");
+        defaults.put("ro.product.build.version.incremental", "V816.0.5.0.UNNMIXM");
+        defaults.put("ro.product.build.version.release", "14");
+        defaults.put("ro.product.build.version.release_or_codename", "14");
+        defaults.put("ro.product.build.version.sdk", "34");
 
-        defaults.put("ro.system.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
-        defaults.put("ro.system_ext.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
-        defaults.put("ro.vendor.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
-        defaults.put("ro.odm.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
-        defaults.put("ro.bootimage.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
-        defaults.put("ro.system_dlkm.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
-        defaults.put("ro.vendor_dlkm.build.fingerprint", "google/cheetah/cheetah:15/AP4A.241205.013/12621605:user/release-keys");
+        defaults.put("ro.system.build.fingerprint", fingerprint);
+        defaults.put("ro.system_ext.build.fingerprint", fingerprint);
+        defaults.put("ro.vendor.build.fingerprint", fingerprint);
+        defaults.put("ro.odm.build.fingerprint", fingerprint);
+        defaults.put("ro.bootimage.build.fingerprint", fingerprint);
+        defaults.put("ro.system_dlkm.build.fingerprint", fingerprint);
+        defaults.put("ro.vendor_dlkm.build.fingerprint", fingerprint);
 
-        defaults.put("ro.vendor.build.version.release", "15");
-        defaults.put("ro.vendor.build.version.release_or_codename", "15");
-        defaults.put("ro.vendor_dlkm.build.version.release", "15");
-        defaults.put("ro.vendor_dlkm.build.version.release_or_codename", "15");
-        defaults.put("ro.odm.build.version.release", "15");
-        defaults.put("ro.odm.build.version.release_or_codename", "15");
-        defaults.put("ro.bootimage.build.version.release", "15");
-        defaults.put("ro.bootimage.build.version.release_or_codename", "15");
-        defaults.put("ro.system_dlkm.build.version.release", "15");
-        defaults.put("ro.system_dlkm.build.version.release_or_codename", "15");
+        defaults.put("ro.vendor.build.version.release", "14");
+        defaults.put("ro.vendor.build.version.release_or_codename", "14");
+        defaults.put("ro.vendor_dlkm.build.version.release", "14");
+        defaults.put("ro.vendor_dlkm.build.version.release_or_codename", "14");
+        defaults.put("ro.odm.build.version.release", "14");
+        defaults.put("ro.odm.build.version.release_or_codename", "14");
+        defaults.put("ro.bootimage.build.version.release", "14");
+        defaults.put("ro.bootimage.build.version.release_or_codename", "14");
+        defaults.put("ro.system_dlkm.build.version.release", "14");
+        defaults.put("ro.system_dlkm.build.version.release_or_codename", "14");
 
         // Security (13 properties)
         defaults.put("ro.debuggable", "0");
@@ -186,8 +197,8 @@ public class ConfigManager {
         defaults.put("ro.boot.qemu.virtiowifi", "0");
         defaults.put("ro.boot.qemu.vsync", "0");
 
-        // Hardware (12 properties)
-        defaults.put("ro.boot.hardware", "cheetah");
+        // === Hardware (Mediatek Dimensity 7200 Ultra / mt6886) ===
+        defaults.put("ro.boot.hardware", "mt6886");
         defaults.put("ro.boot.hardware.vulkan", "mali");
         defaults.put("ro.boot.hardware.gltransport", "");
         defaults.put("ro.boot.mode", "normal");
@@ -196,21 +207,20 @@ public class ConfigManager {
         defaults.put("ro.product.cpu.abilist64", "arm64-v8a");
         defaults.put("ro.product.cpu.abilist32", "armeabi-v7a,armeabi");
         defaults.put("ro.arch", "arm64");
-        defaults.put("ro.sf.lcd_density", "512");
+        defaults.put("ro.sf.lcd_density", "440");
         defaults.put("ro.treble.enabled", "true");
 
-        // Override emulator-specific hardware
         defaults.put("ro.hardware.vulkan", "mali");
-        defaults.put("ro.hardware.gralloc", "gs201");
-        defaults.put("ro.hardware.power", "gs201-power");
+        defaults.put("ro.hardware.gralloc", "mt6886");
+        defaults.put("ro.hardware.power", "mt6886-power");
         defaults.put("ro.hardware.egl", "mali");
-        defaults.put("ro.soc.model", "gs201");
-        defaults.put("ro.soc.manufacturer", "Google");
+        defaults.put("ro.soc.model", "mt6886");
+        defaults.put("ro.soc.manufacturer", "Mediatek");
 
-        // Screen dimensions (for display hooks)
-        defaults.put("screen.width", "1440");
-        defaults.put("screen.height", "3120");
-        defaults.put("screen.density", "512");
+        // Screen — Redmi Note 13 Pro 5G (1220 x 2712 @ 440dpi)
+        defaults.put("screen.width", "1220");
+        defaults.put("screen.height", "2712");
+        defaults.put("screen.density", "440");
 
         // CPU/Memory hardware specs (Pixel 7 Pro: Tensor G2, 12GB RAM)
         defaults.put("dalvik.vm.heapsize", "576m");
@@ -220,17 +230,22 @@ public class ConfigManager {
         defaults.put("dalvik.vm.heapstartsize", "8m");
         defaults.put("dalvik.vm.heaptargetutilization", "0.75");
 
-        // Carrier/GSM (7 properties)
-        defaults.put("gsm.operator.alpha", "T-Mobile");
-        defaults.put("gsm.operator.numeric", "310260");
-        defaults.put("gsm.sim.operator.alpha", "T-Mobile");
-        defaults.put("gsm.sim.operator.numeric", "310260");
-        defaults.put("gsm.sim.operator.iso-country", "us");
-        defaults.put("persist.sys.timezone", "America/Los_Angeles");
+        // === Carrier/GSM (U Mobile MY — MCC 502, MNC 18) ===
+        defaults.put("gsm.operator.alpha", "U Mobile");
+        defaults.put("gsm.operator.numeric", "50218");
+        defaults.put("gsm.operator.iso-country", "my");
+        defaults.put("gsm.sim.operator.alpha", "U Mobile");
+        defaults.put("gsm.sim.operator.numeric", "50218");
+        defaults.put("gsm.sim.operator.iso-country", "my");
+        defaults.put("persist.sys.timezone", "Asia/Kuala_Lumpur");
         defaults.put("persist.sys.usb.config", "none");
 
-        // WebView User-Agent
-        defaults.put("webview.user_agent", "Mozilla/5.0 (Linux; Android 15; Pixel 7 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36");
+        // === Serial / ANDROID_ID (match profile_e — also spoofed by MHPC at boot) ===
+        defaults.put("ro.serialno", "c71f65068cd7d587");
+        defaults.put("ro.boot.serialno", "c71f65068cd7d587");
+
+        // WebView UA (Redmi Note 13 Pro 5G on Android 14)
+        defaults.put("webview.user_agent", "Mozilla/5.0 (Linux; Android 14; 23117RA68G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36");
 
         return defaults;
     }
