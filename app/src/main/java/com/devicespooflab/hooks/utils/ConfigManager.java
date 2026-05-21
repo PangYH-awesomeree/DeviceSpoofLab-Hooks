@@ -258,36 +258,55 @@ public class ConfigManager {
 
     public static String getIMEI() {
         if (cachedIMEI == null) {
-            // Config doesn't store IMEI (Magisk can't spoof it), always generate
-            cachedIMEI = RandomGenerator.generateIMEI();
+            if (hasConfigValue("IMEI")) {
+                cachedIMEI = getConfigValue("IMEI");
+            } else {
+                cachedIMEI = RandomGenerator.generateIMEI();
+            }
         }
         return cachedIMEI;
     }
 
     public static String getMEID() {
         if (cachedMEID == null) {
-            cachedMEID = RandomGenerator.generateMEID();
+            if (hasConfigValue("MEID")) {
+                cachedMEID = getConfigValue("MEID");
+            } else {
+                cachedMEID = RandomGenerator.generateMEID();
+            }
         }
         return cachedMEID;
     }
 
     public static String getIMSI() {
         if (cachedIMSI == null) {
-            cachedIMSI = RandomGenerator.generateIMSI();
+            if (hasConfigValue("IMSI")) {
+                cachedIMSI = getConfigValue("IMSI");
+            } else {
+                cachedIMSI = RandomGenerator.generateIMSI();
+            }
         }
         return cachedIMSI;
     }
 
     public static String getICCID() {
         if (cachedICCID == null) {
-            cachedICCID = RandomGenerator.generateICCID();
+            if (hasConfigValue("ICCID")) {
+                cachedICCID = getConfigValue("ICCID");
+            } else {
+                cachedICCID = RandomGenerator.generateICCID();
+            }
         }
         return cachedICCID;
     }
 
     public static String getPhoneNumber() {
         if (cachedPhoneNumber == null) {
-            cachedPhoneNumber = RandomGenerator.generatePhoneNumber();
+            if (hasConfigValue("PHONE_NUMBER")) {
+                cachedPhoneNumber = getConfigValue("PHONE_NUMBER");
+            } else {
+                cachedPhoneNumber = RandomGenerator.generatePhoneNumber();
+            }
         }
         return cachedPhoneNumber;
     }
